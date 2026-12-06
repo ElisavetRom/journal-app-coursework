@@ -1,0 +1,9 @@
+### Добавить журнал с русским названием
+POST http://localhost:4001/journals
+Content-Type: application/json
+
+{
+  "title": "Мир фантастики",
+  "price": 350,
+  "category": "Фантастика"
+}

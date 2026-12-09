@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:30000/';
+const API_URL = 'http://localhost:4000/';
 let currentToken = localStorage.getItem('token') || null;
 let currentUsername = localStorage.getItem('username') || null;
 let currentMode = 'login';

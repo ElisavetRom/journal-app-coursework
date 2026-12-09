@@ -1,6 +1,7 @@
 services:
   mongodb:
-    image: mongo:latest
+    image: amd64/mongo:latest
+    platform: linux/amd64
     ports:
       - "27017:27017"
     volumes:

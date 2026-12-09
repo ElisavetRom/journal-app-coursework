@@ -9,5 +9,20 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElisavetRom/journal-app-coursework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ElisavetRom/journal-app-coursework/issues"
+  },
+  "homepage": "https://github.com/ElisavetRom/journal-app-coursework#readme",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
 }

@@ -6,14 +6,22 @@ pipeline {
     }
 
     stages {
-        stage('1. Сборка Docker-образов') {
+        stage('1. Проверка кода и тестирование') {
+            steps {
+                echo 'Установка зависимостей и запуск юнит-тестов (Jest)...'
+                sh 'npm install'
+                sh 'npx jest'
+            }
+        }
+
+        stage('2. Сборка Docker-образов') {
             steps {
                 echo 'Сборка образов из исходного кода (TypeScript)...'
                 sh 'docker-compose build'
             }
         }
 
-        stage('2. Публикация в локальный Registry') {
+        stage('3. Публикация в локальный Registry') {
             steps {
                 echo 'Отправка образов в реестр...'
                 sh 'docker tag journal-app-catalog:latest localhost:5000/journal-app-catalog:latest'
@@ -27,16 +35,16 @@ pipeline {
             }
         }
 
-        stage('3. Развертывание в Kubernetes') {
+        stage('4. Развертывание в Kubernetes') {
             steps {
                 echo 'Применение манифестов K8s...'
                 sh 'kubectl apply -f k8s/'
             }
         }
 
-        stage('4. Проверка статуса (Self-healing)') {
+        stage('5. Проверка статуса (Self-healing)') {
             steps {
-                echo 'Проверка, что все поды запустились (rollout status)...'
+                echo 'Проверка, что все поды запустились...'
                 sh 'kubectl rollout status deployment/catalog'
                 sh 'kubectl rollout status deployment/gateway'
                 sh 'kubectl rollout status deployment/subscription'
@@ -47,10 +55,10 @@ pipeline {
 
     post {
         success {
-            echo 'Пайплайн выполнен успешно! Приложение развернуто в кластере.'
+            echo 'Пайплайн выполнен успешно! Тесты пройдены, приложение развернуто.'
         }
         failure {
-            echo 'Ошибка при выполнении пайплайна. Проверьте логи.'
+            echo 'Ошибка на одном из этапов (тесты не пройдены или сбой сборки).'
         }
     }
 }
